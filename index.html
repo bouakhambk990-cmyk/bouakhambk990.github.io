@@ -1103,6 +1103,115 @@
   body::after{opacity:.035 !important;background-size:200px 200px !important;}
   .brand-logo{width:64px !important;height:64px !important;}
   @media(min-width:901px){.brand-logo{width:84px !important;height:84px !important;}}
+
+  /* =====================================================================
+     UX v3 — ລະບົບໃໝ່: ໜຶ່ງໜ້າທີ່ = ໜຶ່ງປຸ່ມ, ຂໍ້ມູນຮອງພັບເກັບ, ລຳດັບ: ພິມ → ຕັ້ງຄ່າ → ເບິ່ງຍອດ → ສົ່ງ
+     ===================================================================== */
+  .legacy-hide{display:none !important;}
+  #betPanelBody{display:block !important;}
+
+  /* ----- ແຖບສະຫຼັບໂໝດ (segmented) ----- */
+  .main-view-tabs{padding:4px;gap:4px;border-radius:14px;}
+  .main-view-tabs .board-tab{min-height:42px;border-radius:10px;font-size:14.5px;font-weight:700;}
+
+  /* ----- ກ່ອງພິມເລກ ----- */
+  .input-card{margin-top:4px;}
+  .input-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+  .input-head .field-label{margin:0;font-size:15px;font-weight:700;color:var(--cream);}
+  .link-btn{
+    background:none;border:none;color:var(--gold-bright);font:inherit;font-size:13.5px;font-weight:600;
+    min-height:36px;padding:4px 8px;border-radius:8px;cursor:pointer;
+  }
+  .link-btn:active{background:rgba(212,167,60,.14);}
+  .input-card textarea{min-height:170px;resize:vertical;}
+  .input-hint{font-size:12px;color:var(--cream-dim);margin:8px 2px 10px;line-height:1.6;}
+  .input-hint code{background:var(--panel-alt);border:1px solid var(--line-soft);padding:1px 6px;border-radius:5px;color:var(--gold-bright);}
+  .tool-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .tool-btn{
+    min-height:44px;padding:8px 6px;border-radius:12px;font:inherit;font-size:13.5px;font-weight:600;
+    background:var(--panel-alt);color:var(--cream);border:1px solid var(--line);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;
+    transition:background .15s,border-color .15s;
+  }
+  .tool-btn:active{background:var(--line-soft);}
+  .tool-btn.danger{color:var(--red-bright);border-color:rgba(240,122,99,.35);}
+  .tool-btn.accent{color:var(--teal-soft);border-color:rgba(34,181,138,.45);background:rgba(34,181,138,.08);}
+  .tool-btn:disabled{opacity:.5;}
+
+  /* ----- ຕັ້ງຄ່າ: ເລກຫ້າມ + % ແຖວດຽວ ----- */
+  .settings-grid{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px;margin-top:16px;align-items:end;}
+  .settings-grid .field-label{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--cream-dim);}
+  .settings-grid input{text-align:left;}
+  #pctInput{text-align:center;font-weight:700;}
+
+  /* ----- ກ່ອງພັບເກັບ (details) ----- */
+  details.fold,.stub-fold,details{background:var(--panel-alt);border:1px solid var(--line);border-radius:14px;}
+  details.fold{margin-top:16px;padding:0;}
+  details.fold > summary{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;
+    padding:12px 16px;min-height:56px;list-style:none;cursor:pointer;font-size:15px;font-weight:700;color:var(--cream);
+  }
+  details > summary::-webkit-details-marker{display:none;}
+  details > summary::marker{content:'';}
+  details.fold > summary small{flex-basis:100%;font-size:12px;font-weight:400;color:var(--cream-dim);order:3;}
+  details.fold > summary::after,details > summary::after{
+    content:'';width:9px;height:9px;border-right:2px solid var(--cream-dim);border-bottom:2px solid var(--cream-dim);
+    transform:rotate(45deg);transition:transform .2s;margin-left:auto;flex:none;order:2;
+  }
+  details[open] > summary::after{transform:rotate(-135deg);}
+  details.fold[open] > summary{border-bottom:1px solid var(--line-soft);}
+  details.fold > .prize-grid,details.fold > .prize-sheet-sync{margin:14px 14px 0;}
+  details.fold > .prize-sheet-sync{padding-bottom:14px;}
+  .prize-box{padding:0 !important;background:var(--panel-alt) !important;}
+  .sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sync-grid .field-label,.prize-sheet-sync .field-label{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--cream-dim);}
+  .prize-sheet-sync > .field-label{margin-top:12px;}
+  .opt{font-weight:400;opacity:.75;}
+  .time-range{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;}
+  .time-range input{flex:1;min-width:0;}
+  .sync-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;}
+  .sync-actions .tool-btn{min-height:46px;}
+
+  /* ----- ໃບສະຫຼຸບ ----- */
+  .stub-fold{margin:8px 0;border-radius:12px;background:transparent;}
+  .stub-fold > summary{min-height:44px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--cream-dim);display:flex;align-items:center;}
+  .stub-fold > .stub-line{padding-left:12px;padding-right:12px;}
+  .stub-line.banned .val{color:var(--red-bright);}
+
+  /* ----- ປຸ່ມຊ້ຳ: ສະແດງອັນດຽວ ----- */
+  #copySummaryBtn{display:none;}
+  body:has(#quickSheetPanel[style*="display:none"]) #copySummaryBtn,
+  body:has(#quickSheetPanel[style*="display: none"]) #copySummaryBtn{display:block;}
+
+  /* ----- ແຖວປຸ່ມຫລັກ: ສົ່ງຍອດ (ຫລັກ) · ອອກບີນ · ກັອບປີ້ (ຮອງ) ----- */
+  .quick-sheet-actions.compact-row{grid-template-columns:1.25fr 1fr 1fr;gap:8px;}
+  #sheetSendBtn{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1204;border:none;}
+  #issueBillBtn,#copySummaryBtn2{background:rgba(47,111,224,.14);color:#cfe0ff;border:1.5px solid rgba(127,176,255,.5);box-shadow:none;}
+  .quick-sheet-actions .mini-btn{grid-column:auto !important;min-height:38px;font-size:12.5px;padding:6px 8px;background:transparent;border:1px dashed var(--line);color:var(--cream-dim);}
+  #cancelBillOpenBtn{color:var(--red-bright);border-color:rgba(240,122,99,.35);}
+  #saveBillImgBtn,#toggleBillBtn{color:var(--gold-bright);border-color:rgba(212,167,60,.4);}
+  .quick-sheet-top.compact{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+
+  /* ----- ຕາຕະລາງເລກ ----- */
+  .board-sub{font-size:12px;color:var(--cream-dim);line-height:1.6;margin:0 0 12px;}
+  #boardResetBtn{color:var(--red-bright);border-color:rgba(240,122,99,.35);background:transparent;}
+
+  /* ----- ໂທລະສັບ ----- */
+  @media(max-width:520px){
+    .board-sub{display:none;}
+    .input-card textarea{min-height:150px;}
+    .tool-btn{font-size:13px;}
+    .quick-sheet-actions.compact-row{grid-template-columns:1.2fr 1fr 1fr;}
+    .quick-sheet-actions.compact-row .btn.compact{font-size:13.5px;min-height:48px;}
+    .sync-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(min-width:901px){
+    .input-card textarea{min-height:220px;}
+    .tool-btn:hover{border-color:var(--blue-soft);}
+  }
+  summary{list-style:none !important;}
+  summary::before{content:none !important;}
+  .auto-save-row{font-size:12.5px;margin-top:8px;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <!-- Firebase (ໃຊ້ compat SDK ຜ່ານ CDN ໂດຍກົງ ບໍ່ຕ້ອງ build/bundler ຍ້ອນໄຟລ໌ນີ້ເປັນ HTML ດ່ຽວ) — ໃຊ້ Firestore ເປັນບ່ອນສຳຮອງຂໍ້ມູນ (ບີນ/ຍອດສະຫລຸບ) ຄຽງຄູ່ກັບ Google Sheet ຫລັກ -->
@@ -1167,7 +1276,7 @@
     </div>
     <div class="modal-foot">
       <button type="button" class="mini-btn gold" id="guideCopyBtn">ກັອບປີ້ຕົວຢ່າງ</button>
-      <button type="button" class="mini-btn" id="guideCloseBtn2">ປິດ</button>
+      <button type="button" class="mini-btn legacy-hide" id="guideCloseBtn2">ປິດ</button>
     </div>
   </div>
 </div>
@@ -1211,7 +1320,7 @@
 
   <div class="quick-sheet compact-panel" id="quickSheetPanel" style="display:none;">
     <div class="quick-sheet-top compact">
-      <h2 class="compact-title">⚡ ສົ່ງຍອດ / ອອກບີນ / ກັອບປີ້</h2>
+      <h2 class="compact-title">⚡ ເຮັດວຽກດ່ວນ</h2>
       <div class="dest-badge compact" id="destBadge">ຊິດ: <b id="destUsername">—</b></div>
     </div>
     <div class="quick-sheet-actions compact-row">
@@ -1324,44 +1433,48 @@
 
     <div class="panel">
       <div class="main-view-tabs">
-        <button type="button" class="board-tab active" data-view="betting">📋 ຂໍ້ມູນລາຍການແທງ</button>
-        <button type="button" class="board-tab" data-view="board">🎯 ຕາຕະລາງເລກ + ຈຳກັດວົງເງິນ</button>
+        <button type="button" class="board-tab active" data-view="betting">📋 ຄິດໄລ່ຍອດ</button>
+        <button type="button" class="board-tab" data-view="board">🎯 ຕາຕະລາງເລກ</button>
       </div>
 
       <!-- ຊ່ອງພິມເລກ+ລາຄາ ໃຊ້ຮ່ວມກັນທັງ "ຂໍ້ມູນລາຍການແທງ" ແລະ "ຕາຕະລາງເລກ" — ພິມ/ວາງ/ອ່ານຮູບຄັ້ງດຽວ
            ໃຊ້ໄດ້ທັງ 2 ໂໝດ ບໍ່ຕ້ອງກັອບປີ້ໄປວາງຊ້ຳ -->
-      <div class="guide-trigger-row">
-        <button type="button" class="mini-btn gold" id="guideOpenBtn">📖 ຄຳແນະນຳ / Syntax</button>
-        <span style="font-size:11.5px;color:var(--cream-dim);align-self:center;">ຄັ່ນເລກ <code style="background:var(--panel-alt);border:1px solid var(--line-soft);padding:1px 5px;border-radius:3px;color:var(--gold-bright);">, . - ; /</code> · ຄັ່ນລາຄາ <code style="background:var(--panel-alt);border:1px solid var(--line-soft);padding:1px 5px;border-radius:3px;color:var(--gold-bright);">: =</code></span>
-      </div>
-
-      <div class="label-row">
-        <label class="field-label" for="betInput" style="margin:0;">ລາຍການເລກ + ລາຄາ (ໃຊ້ຮ່ວມກັນທັງ 2 ໂໝດຂ້າງລຸ່ມ)</label>
-        <button type="button" class="mini-btn" id="clearBtn">ລ້າງຂໍ້ມູນ</button>
-      </div>
-      <textarea id="betInput" class="mono" spellcheck="false"></textarea>
-      <div class="board-btn-row" style="margin-top:8px;">
-        <button type="button" class="mini-btn" id="boardOcrBtn">📷 ອ່ານຮູບປີ້ (OCR)</button>
-        <button type="button" class="mini-btn" id="boardSampleBtn">🧪 ຕົວຢ່າງ</button>
-        <input type="file" id="boardOcrFile" accept="image/*" style="display:none;">
-      </div>
-      <div class="admin-status" id="sharedInputStatus"></div>
+      <section class="input-card">
+        <div class="input-head">
+          <label class="field-label" for="betInput">ລາຍການເລກ + ລາຄາ</label>
+          <button type="button" class="link-btn" id="guideOpenBtn">📖 ວິທີພິມ</button>
+        </div>
+        <textarea id="betInput" class="mono" spellcheck="false" placeholder="ຕົວຢ່າງ:&#10;11,51,91 = 20&#10;12.52.92 : 15"></textarea>
+        <div class="input-hint">ຄັ່ນເລກ <code>, . - ; /</code> · ຄັ່ນລາຄາ <code>: =</code> · ໃຊ້ຮ່ວມກັນທັງ 2 ແຖບ</div>
+        <div class="tool-row">
+          <button type="button" class="tool-btn" id="boardOcrBtn">📷 ອ່ານຮູບ</button>
+          <button type="button" class="tool-btn" id="boardSampleBtn">🧪 ຕົວຢ່າງ</button>
+          <button type="button" class="tool-btn danger" id="clearBtn">🧹 ລ້າງ</button>
+          <input type="file" id="boardOcrFile" accept="image/*" style="display:none;">
+        </div>
+        <div class="admin-status" id="sharedInputStatus"></div>
+      </section>
 
       <div id="tabPanelBetting">
-      <div class="label-row">
+      <div class="label-row legacy-hide">
         <h2 style="margin:0;">ຂໍ້ມູນລາຍການແທງ</h2>
         <button type="button" class="mini-btn" id="betPanelToggle">ເຊື່ອງ</button>
       </div>
       <div id="betPanelBody">
 
-      <label class="field-label" for="bannedInput">ເລກທີ່ຕ້ອງຫ້າມ (ຄັ່ນດ້ວຍ , . - ; / ຫຼືວັກ)</label>
-      <input type="text" id="bannedInput" class="mono" placeholder="ຕົວຢ່າງ: 89, 47, 578">
+      <div class="settings-grid">
+        <div class="set-field set-wide">
+          <label class="field-label" for="bannedInput">🚫 ເລກຫ້າມ</label>
+          <input type="text" id="bannedInput" class="mono" placeholder="ເຊັ່ນ 89, 47, 578">
+        </div>
+        <div class="set-field">
+          <label class="field-label" for="pctInput">% ຄອມ</label>
+          <input type="number" id="pctInput" class="mono" value="20" min="0" max="100" step="0.1" inputmode="decimal">
+        </div>
+      </div>
 
-      <label class="field-label" for="pctInput">% ທີ່ໄດ້ (ຄອມມິຊັນ)</label>
-      <input type="number" id="pctInput" class="mono" value="20" min="0" max="100" step="0.1">
-
-      <div class="prize-box">
-        <h3>🎯 ຜົນລາງວັນ (ໃສ່ເລກທີ່ອອກ + ອັດຕາຈ່າຍ ເພື່ອໄລ່ຍອດຖືກເລກອັດຕະໂນມັດ)</h3>
+      <details class="prize-box fold" id="prizeFold">
+        <summary><span>🎯 ຜົນລາງວັນ &amp; ຄົ້ນຫາບີນຖືກ</span><small>ໃສ່ເລກທີ່ອອກ ເພື່ອໄລ່ຍອດຖືກ</small></summary>
         <div class="prize-grid">
           <div class="prize-cell">
             <label for="win2Input">ເລກ 2 ໂຕ</label>
@@ -1380,33 +1493,35 @@
           </div>
         </div>
         <div class="prize-sheet-sync" id="prizeSheetSync" style="margin-top:10px;">
-          <label class="field-label" for="winResultDateInput" style="margin-top:0;">ວັນທີຜົນເລກ (ບັນທຶກ/ຄິດໄລ່/ຄົ້ນຫາຈາກ Google Sheet)</label>
-          <input type="date" id="winResultDateInput" class="mono">
-          <label class="field-label" for="winResultTimeFromInput">ຊ່ວງເວລາຮັບ (ຄົ້ນຫາສະເພາະບີນທີ່ອອກໃນຊ່ວງນີ້ — ຫວ່າງໄວ້ = ບໍ່ກອງເວລາ)</label>
-          <div class="board-btn-row">
+          <div class="sync-grid">
+            <div><label class="field-label" for="winResultDateInput">ວັນທີຜົນເລກ</label>
+            <input type="date" id="winResultDateInput" class="mono"></div>
+            <div><label class="field-label" for="dailySummaryCurrencySelect">ສະກຸນເງິນ</label>
+            <select id="dailySummaryCurrencySelect" class="mono">
+              <option value="any">ທຸກສະກຸນ</option>
+              <option value="lak">ກີບ (LAK)</option>
+              <option value="thb">ບາດ (THB)</option>
+            </select></div>
+          </div>
+          <label class="field-label" for="winResultTimeFromInput">ຊ່ວງເວລາຮັບ <span class="opt">(ວ່າງ = ທັງວັນ)</span></label>
+          <div class="board-btn-row time-range">
             <input type="time" id="winResultTimeFromInput" class="mono" title="ເວລາເລີ່ມຮັບ" style="flex:1;">
             <span style="align-self:center;">—</span>
             <input type="time" id="winResultTimeToInput" class="mono" title="ເວລາປິດຮັບ" style="flex:1;">
           </div>
-          <div class="board-btn-row" style="margin-top:8px;">
-            <button type="button" class="mini-btn gold" id="saveWinResultBtn">💾 ບັນທຶກຜົນເລກລົງ Google Sheet</button>
-            <button type="button" class="mini-btn" id="loadWinResultBtn">📥 ດຶງຜົນເລກຈາກ Google Sheet</button>
+          <div class="sync-actions">
+            <button type="button" class="tool-btn" id="saveWinResultBtn" title="ບັນທຶກຜົນເລກລົງ Google Sheet">💾 ບັນທຶກຜົນ</button>
+            <button type="button" class="tool-btn" id="loadWinResultBtn" title="ດຶງຜົນເລກຈາກ Google Sheet">📥 ດຶງຜົນ</button>
+            <button type="button" class="tool-btn accent" id="winSearchBtn" title="ຄົ້ນຫາບີນຖືກ ຕາມເລກ+ວັນທີ+ຊ່ວງເວລາ+ສະກຸນເງິນ">🔍 ຫາບີນຖືກ</button>
+            <button type="button" class="tool-btn accent" id="dailySummaryBtn" title="ຄິດໄລ່ + ບັນທຶກ ຍອດຮັບ-ສົ່ງ ທັງໝົດ ທຸກບີນໃນວັນນີ້ ຈາກ Google Sheet">📊 ສະຫຼຸບວັນນີ້</button>
           </div>
-          <label class="field-label" for="dailySummaryCurrencySelect">ສະກຸນເງິນ (ສຳລັບຄົ້ນຫາບີນຖືກ + ຄິດໄລ່ຍອດຮັບ-ສົ່ງ)</label>
-          <select id="dailySummaryCurrencySelect" class="mono">
-            <option value="any">ທຸກສະກຸນເງິນ (ກີບ+ບາດ) — ໃຊ້ຄົ້ນຫາໄດ້ຢ່າງດຽວ</option>
-            <option value="lak">ກີບ (LAK)</option>
-            <option value="thb">ບາດ (THB)</option>
-          </select>
-          <button type="button" class="btn compact gold" id="winSearchBtn" style="margin-top:8px;">🔍 ຄົ້ນຫາບີນຖືກ (ຕາມເລກ+ວັນທີ+ຊ່ວງເວລາ+ສະກຸນເງິນຂ້າງເທິງ)</button>
           <div id="winSearchResults" style="margin-top:8px;"></div>
-          <button type="button" class="btn compact" id="dailySummaryBtn" style="margin-top:8px;">📊 ຄິດໄລ່ + ບັນທຶກ ຍອດຮັບ-ສົ່ງ ທັງໝົດ (ທຸກບີນໃນວັນນີ້ ຈາກ Google Sheet)</button>
           <div class="admin-status" id="prizeSheetStatus"></div>
           <div id="dailySummaryResultWrap" style="margin-top:8px;overflow:visible;max-height:none;"></div>
         </div>
-      </div>
+      </details>
 
-      <button class="btn" id="calcBtn" type="button">ຄິດໄລ່ຍອດ</button>
+      <button class="btn legacy-hide" id="calcBtn" type="button" tabindex="-1" aria-hidden="true">ຄິດໄລ່ຍອດ</button>
       <div class="warnings" id="warnings"></div>
       </div>
       </div>
@@ -1491,17 +1606,20 @@
         <div class="stub-title mono">ໃບສະຫລຸບ</div>
         <div class="stub-line hero"><span class="lbl">ລວມຍອດ</span><span class="val mono" id="totalAll">0</span></div>
         <div class="stub-line banned"><span class="lbl">ຍອດຕັດອອກ</span><span class="val mono" id="totalBanned">0</span></div>
-        <div class="stub-line">
+        <div class="stub-line legacy-hide">
           <span class="lbl">%ທີ່ໄດ້</span>
           <span class="val mono"><input type="number" class="pct-input mono" id="pctInputMirror" value="20" min="0" max="100" step="0.1"> %</span>
         </div>
         <div class="stub-line take"><span class="lbl">ຍອດຮັບ ( ຄອມມິຊັນ )</span><span class="val mono" id="totalReceive">0</span></div>
         <div class="stub-line give"><span class="lbl">ຍອດສົ່ງ</span><span class="val mono" id="totalSend">0</span></div>
-        <div class="stub-line banned"><span class="lbl">ຖືກເລກ 2 ໂຕ</span><span class="val mono" id="win2Amount">0</span></div>
-        <div class="stub-line banned"><span class="lbl">ຖືກເລກ 3 ໂຕ</span><span class="val mono" id="win3Amount">0</span></div>
-        <div class="stub-line banned"><span class="lbl">ຖືກເລກ 2 ໂຕ ລ່າງ</span><span class="val mono" id="win2bAmount">0</span></div>
+        <details class="stub-fold">
+          <summary>ລາຍລະອຽດຖືກເລກ</summary>
+          <div class="stub-line banned"><span class="lbl">ຖືກເລກ 2 ໂຕ</span><span class="val mono" id="win2Amount">0</span></div>
+          <div class="stub-line banned"><span class="lbl">ຖືກເລກ 3 ໂຕ</span><span class="val mono" id="win3Amount">0</span></div>
+          <div class="stub-line banned"><span class="lbl">ຖືກເລກ 2 ໂຕ ລ່າງ</span><span class="val mono" id="win2bAmount">0</span></div>
+        </details>
         <div class="stub-line hero"><span class="lbl">ລວມຈ່າຍລາງວັນ</span><span class="val mono" id="totalWinAmount">0</span></div>
-        <button type="button" class="copy-btn" id="copySummaryBtn">📋 ກັອບປີ້ຂໍ້ຄວາມໃບສະຫລຸບ (WhatsApp / Line)</button>
+        <button type="button" class="copy-btn" id="copySummaryBtn">📋 ກັອບປີ້ໃບສະຫລຸບ</button>
       </div>
 
       <div class="stub" id="thbSummaryBox" style="display:none;border-color:#facc15;">
