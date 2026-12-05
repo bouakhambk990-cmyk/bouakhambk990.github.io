@@ -1212,6 +1212,37 @@
   summary{list-style:none !important;}
   summary::before{content:none !important;}
   .auto-save-row{font-size:12.5px;margin-top:8px;}
+
+  /* ===== ປຸ່ມຫລັກ: ອອກບີນ = ທອງ, ສົ່ງຍອດ = ຟ້າ ===== */
+  #issueBillBtn{background:linear-gradient(180deg,var(--gold-bright),var(--gold)) !important;color:#1a1204 !important;border:none !important;box-shadow:0 3px 0 rgba(0,0,0,.25) !important;}
+  #sheetSendBtn{background:rgba(47,111,224,.14) !important;color:#cfe0ff !important;border:1.5px solid rgba(127,176,255,.5) !important;box-shadow:none !important;}
+  .quick-sheet-actions.compact-row{grid-template-columns:1fr 1.25fr 1fr !important;}
+  .quick-sheet-actions.compact-row #issueBillBtn{order:-1;}
+  .quick-sheet-actions.compact-row{grid-template-columns:1.25fr 1fr 1fr !important;}
+
+  /* ===== ອານິເມຊັນປຸ່ມ: ກົດ / ກຳລັງເຮັດວຽກ / ສຳເລັດ / ຜິດພາດ ===== */
+  .btn,.tool-btn,.mini-btn,.copy-btn{position:relative;transition:transform .12s ease,box-shadow .12s ease,background .15s,border-color .15s,opacity .2s;}
+  .btn:active:not(:disabled),.tool-btn:active:not(:disabled),.copy-btn:active:not(:disabled){transform:scale(.97);}
+  .is-busy{pointer-events:none;overflow:hidden;opacity:1 !important;cursor:progress;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+  .is-busy::before{
+    content:'';flex:none;width:16px;height:16px;border-radius:50%;
+    border:2.5px solid currentColor;border-right-color:transparent;animation:bk-spin .7s linear infinite;
+  }
+  .is-busy::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);
+    background-size:220% 100%;animation:bk-shimmer 1.2s linear infinite;
+  }
+  .is-busy{animation:bk-pulse 1.4s ease-in-out infinite;}
+  .is-done{animation:bk-done .9s ease both;}
+  .is-fail{animation:bk-fail .5s ease both;}
+  @keyframes bk-spin{to{transform:rotate(360deg);}}
+  @keyframes bk-shimmer{from{background-position:130% 0;}to{background-position:-90% 0;}}
+  @keyframes bk-pulse{0%,100%{filter:brightness(1);}50%{filter:brightness(1.18);}}
+  @keyframes bk-done{0%{box-shadow:0 0 0 0 rgba(47,207,155,.8);}40%{transform:scale(1.04);}100%{box-shadow:0 0 0 14px rgba(47,207,155,0);}}
+  @keyframes bk-fail{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+  .sheet-status.is-working{color:var(--gold-bright);}
+  @media(prefers-reduced-motion:reduce){.is-busy,.is-busy::before,.is-busy::after,.is-done,.is-fail{animation-duration:2.5s !important;}.is-fail{animation:none !important;}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <!-- Firebase (ໃຊ້ compat SDK ຜ່ານ CDN ໂດຍກົງ ບໍ່ຕ້ອງ build/bundler ຍ້ອນໄຟລ໌ນີ້ເປັນ HTML ດ່ຽວ) — ໃຊ້ Firestore ເປັນບ່ອນສຳຮອງຂໍ້ມູນ (ບີນ/ຍອດສະຫລຸບ) ຄຽງຄູ່ກັບ Google Sheet ຫລັກ -->
@@ -5601,6 +5632,35 @@
   } else {
     init();
   }
+})();
+
+// ===== ອານິເມຊັນປຸ່ມ: ສັງເກດ disabled (ເຮັດວຽກຢູ່) → ສະແດງ spinner; ເມື່ອຈົບ → ກະພິບສຳເລັດ/ຜິດພາດ =====
+(function(){
+  var ids=['sheetSendBtn','issueBillBtn','saveBillImgBtn','saveWinResultBtn','loadWinResultBtn','winSearchBtn','dailySummaryBtn','cancelBillGoBtn','qrSaveBtn','boardOcrBtn','boardAddBtn','boardExportSubmitBtn','boardLimitSaveBtn','addUserBtn','adminUnlockBtn','loginBtn'];
+  function statusFor(btn){
+    var q=btn.closest('.quick-sheet'); var s=q&&q.querySelector('#sheetStatus');
+    if(btn.id==='cancelBillGoBtn') return document.getElementById('cancelBillStatus');
+    if(btn.id==='saveWinResultBtn'||btn.id==='loadWinResultBtn'||btn.id==='winSearchBtn'||btn.id==='dailySummaryBtn') return document.getElementById('prizeSheetStatus');
+    return s||null;
+  }
+  function flash(btn,cls){ btn.classList.remove('is-done','is-fail'); void btn.offsetWidth; btn.classList.add(cls); setTimeout(function(){btn.classList.remove(cls);},1200); }
+  ids.forEach(function(id){
+    var btn=document.getElementById(id); if(!btn) return;
+    var wasBusy=false;
+    new MutationObserver(function(){
+      if(btn.disabled && !wasBusy){
+        wasBusy=true; btn.classList.add('is-busy'); btn.setAttribute('aria-busy','true');
+        var st=statusFor(btn); if(st) st.classList.add('is-working');
+      } else if(!btn.disabled && wasBusy){
+        wasBusy=false; btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
+        var st2=statusFor(btn); if(st2) st2.classList.remove('is-working');
+        setTimeout(function(){
+          var txt=(st2&&st2.textContent)||'';
+          if(/❌|ຜິດພາດ|ບໍ່ສຳເລັດ|ບໍ່ສາມາດ/.test(txt)) flash(btn,'is-fail'); else flash(btn,'is-done');
+        },60);
+      }
+    }).observe(btn,{attributes:true,attributeFilter:['disabled']});
+  });
 })();
 
 (function(){ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); } })();
