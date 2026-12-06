@@ -1271,10 +1271,10 @@ textarea:focus,input:focus,select:focus{border-color:#34d399 !important;box-shad
 /* =====================================================================
    ໃບບີນ (Receipt) — ແບບໃບບີນຮ້ານຄ້າ
    ===================================================================== */
-.bill-capture{padding:14px;background:#0f172a;width:100%;max-width:360px;margin:0 auto;box-sizing:border-box;}
+.bill-capture{padding:3px;background:#0f172a;width:100%;max-width:360px;margin:0 auto;box-sizing:border-box;}
 .bill-ticket{
   position:relative;width:100%;background:#fffdf8;color:#0f172a;
-  border-radius:14px;padding:22px 18px 20px;overflow:hidden;
+  border-radius:10px;padding:12px 14px 12px;overflow:hidden;
   box-shadow:0 14px 36px rgba(0,0,0,.45);
   font-family:"Phetsarath","Noto Sans Lao",system-ui,sans-serif;
 }
@@ -1286,23 +1286,28 @@ textarea:focus,input:focus,select:focus{border-color:#34d399 !important;box-shad
 .bill-ticket > *{position:relative;z-index:1;}
 .bill-ticket .rc-notch{position:absolute;z-index:2;width:18px;height:18px;border-radius:50%;background:#0f172a;top:128px;}
 .bill-ticket .rc-notch.l{left:-9px;} .bill-ticket .rc-notch.r{right:-9px;}
-.rc-top{text-align:center;padding-bottom:14px;}
-.rc-logo{width:56px;height:56px;margin:0 auto 8px;border-radius:16px;background:#0b1220 var(--bk-logo) center/cover no-repeat;box-shadow:0 0 0 2px #10b981;}
-.bill-brand{font-weight:700;font-size:17px;color:#0f172a;letter-spacing:.3px;}
+.rc-top{display:flex;align-items:center;justify-content:center;gap:8px;padding-bottom:2px;}
+.rc-logo{width:28px;height:28px;flex:none;margin:0;border-radius:8px;background:#0b1220 var(--bk-logo) center/cover no-repeat;box-shadow:0 0 0 1.5px #10b981;}
+.bill-brand{font-weight:700;font-size:15px;color:#0f172a;letter-spacing:.3px;}
 .rc-title{display:inline-block;margin-top:6px;font-size:11px;letter-spacing:.22em;color:#047857;background:#d1fae5;padding:3px 12px;border-radius:999px;font-weight:700;}
-.bill-head{border-top:2px dashed #cbd5e1;border-bottom:2px dashed #cbd5e1;padding:10px 0;margin:14px 0 12px;}
-.bill-head-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#64748b;padding:3px 0;}
+.bill-head{border-top:1px dashed #cbd5e1;border-bottom:1px dashed #cbd5e1;padding:4px 0;margin:6px 0 8px;}
+.bill-head-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10.5px;line-height:1.4;color:#64748b;padding:1px 0;}
+.bill-head-row span{white-space:nowrap;}
+.bill-head-row b span{font-weight:700;}
+.bill-head-row .hd-pair{display:inline-flex;gap:4px;align-items:baseline;}
 .bill-head-row b{color:#0f172a;font-weight:700;text-align:right;}
 .rc-cols{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:#94a3b8;font-weight:700;padding:0 2px 6px;border-bottom:1px solid #e2e8f0;}
 .bill-grid,.bill-grid-1col{display:flex;flex-direction:column;gap:0;}
 .bill-item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 2px;border-bottom:1px dotted #cbd5e1;font-size:13px;background:none;border-radius:0;border-left:0;border-right:0;border-top:0;}
 .bill-item-nums{flex:1;min-width:0;color:#0f172a;line-height:1.55;word-break:break-word;overflow-wrap:anywhere;white-space:normal;margin:0;}
 .bill-item-price{white-space:nowrap;font-weight:700;color:#047857;}
-.bill-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border:0;border-radius:12px;background:#065f46;color:#ecfdf5;font-size:13px;}
+.bill-total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border:0;border-radius:12px;background:#065f46;color:#ecfdf5;font-size:13px;}
 .bill-total b{color:#fff;font-size:19px;letter-spacing:.2px;}
 .bill-qr{text-align:center;margin-top:16px;color:#475569;}
 .bill-qr img{width:150px;height:150px;border:6px solid #fff;border-radius:10px;box-shadow:0 0 0 1px #e2e8f0;}
-.rc-foot{text-align:center;margin-top:16px;padding-top:12px;border-top:2px dashed #cbd5e1;font-size:12px;color:#64748b;line-height:1.7;}
+.rc-qrrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;}
+.rc-qrrow .bill-qr{margin-top:0;}
+.rc-foot{text-align:center;margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:11.5px;color:#64748b;line-height:1.7;}
 .rc-foot b{color:#047857;}
 
 /* ---- Receipt Modal (bottom sheet ໃນມືຖື) ---- */
@@ -3255,20 +3260,18 @@ body.rm-lock{overflow:hidden;}
     var qrHtml = qrDataUrl ? ('<div class="bill-qr"><img src="' + qrDataUrl + '" alt="QR ໂອນເງິນ"><div style="font-size:12px;margin-top:6px;">📱 ສະແກນ QR ເພື່ອໂອນເງິນ</div></div>') : '';
     wrap.innerHTML =
       '<div class="bill-capture"><div class="bill-ticket">' +
-        '<span class="rc-notch l"></span><span class="rc-notch r"></span>' +
         '<div class="rc-top"><div class="rc-logo"></div>' +
-          (brand ? '<div class="bill-brand">' + escapeHtml(brand) + '</div>' : '<div class="bill-brand">BK Easy</div>') +
-          '<span class="rc-title">ໃບບີນ · RECEIPT</span></div>' +
+          '<div class="bill-brand">' + (brand ? escapeHtml(brand) : 'BK Easy') + '</div></div>' +
         '<div class="bill-head">' +
-          '<div class="bill-head-row"><span>ບີນເລກທີ</span><b class="mono">#' + escapeHtml(String(bill.billNo)) + '</b></div>' +
-          '<div class="bill-head-row"><span>ວັນທີ</span><b class="mono">' + escapeHtml(bill.dateLabel) + '</b></div>' +
-          '<div class="bill-head-row"><span>ເວລາ</span><b class="mono">' + escapeHtml(bill.timeStr) + '</b></div>' +
-          '<div class="bill-head-row"><span>ຜູ້ອອກບີນ</span><b class="mono">' + escapeHtml(bill.username) + '</b></div>' +
+          '<div class="bill-head-row"><span class="hd-pair">ບີນ <b class="mono">#' + escapeHtml(String(bill.billNo)) + '</b></span>' +
+            '<span class="hd-pair"><b class="mono">' + escapeHtml(bill.dateLabel) + ' · ' + escapeHtml(bill.timeStr) + '</b></span></div>' +
+          '<div class="bill-head-row"><span class="hd-pair">ຜູ້ອອກບີນ <b class="mono">' + escapeHtml(bill.username) + '</b></span></div>' +
         '</div>' +
         '<div class="rc-cols"><span>ລາຍການ</span><span>ລາຄາ</span></div>' +
         '<div class="bill-grid bill-grid-1col">' + cellsHtml + '</div>' +
-        totalHtml + qrHtml +
-        '<div class="rc-foot"><b>ຂອບໃຈທີ່ໃຊ້ບໍລິການ 🙏</b><br>ຂໍໃຫ້ທ່ານໂຊກດີ' + (brand ? '<br>' + escapeHtml(brand) : '') + '</div>' +
+        totalHtml +
+        qrHtml +
+        '<div class="rc-foot"><b>ຂອບໃຈທີ່ໃຊ້ບໍລິການ 🙏</b></div>' +
       '</div></div>';
   }
 
@@ -3680,7 +3683,10 @@ body.rm-lock{overflow:hidden;}
   function isBottomOnlyText(text){
     if(isBonLangText(text)) return false;
     var norm = text.replace(/[\s\-]/g, '');
-    return norm.indexOf('ລ່າງ') !== -1 || norm.indexOf('ລາງ') !== -1;
+    if(norm.indexOf('ລ່າງ') !== -1 || norm.indexOf('ລາງ') !== -1) return true;
+    // ຕົວຫຍໍ້ "ລ" ຢ່າງດຽວ ຢູ່ຕົ້ນໝາຍເຫດຫລັງລາຄາ (ເຊັ່ນ 200 ລ) = ລ່າງ — ຕ້ອງບໍ່ມີຕົວອັກສອນລາວຕິດຕໍ່ທ້າຍ
+    // (ກັນບໍ່ໃຫ້ຊົນກັບຄຳອື່ນເຊັ່ນ "ລະ", "ລ້ານ")
+    return /^ລ(?![\u0E80-\u0EFF])/.test(String(text || '').replace(/^[\s\-]+/, ''));
   }
 
   function isStandaloneBonLangLine(line){
